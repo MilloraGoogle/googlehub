@@ -3,755 +3,445 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Influncer — Hyper Clout Simulator</title>
+  <title>Unofficial Google Apps Directory</title>
   <style>
     :root {
-      --bg: #0b0914;
-      --panel: #151126;
-      --card: #1d1736;
-      --accent: #a855f7;
-      --pink: #ec4899;
-      --green: #22c55e;
-      --red: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #2e2552;
+      --bg: #0c0a14;
+      --card: #161324;
+      --card-hover: #201b36;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.18);
+      --text: #f5f3ff;
+      --muted: #a19bb8;
+      --border: #2a2442;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1f143d 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #1b1433 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 40px;
+      padding: 24px 16px 48px;
     }
 
-    .app {
-      max-width: 1020px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* Profile Header */
-    .profile-card {
-      background: linear-gradient(135deg, #241747, #151126);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .profile-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .avatar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--pink));
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: 800;
-      border: 3px solid #fff2;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pfp-upload-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .pfp-upload-btn:hover { border-color: var(--accent); }
-
-    .handle-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .handle-input {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px dashed var(--border);
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 8px;
-      width: 200px;
-      outline: none;
-    }
-
-    .handle-input:focus { border-color: var(--accent); }
-
-    .verified {
-      background: #38bdf8;
-      color: #082f49;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      display: none;
-    }
-
-    .verified.show { display: inline-block; }
-
-    .rank-badge {
-      color: #d8b4fe;
-      font-size: 0.86rem;
-      margin-top: 4px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .speed-pill {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid var(--green);
-      color: #86efac;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .save-pill {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid var(--accent);
-      color: #e9d5ff;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .reset-btn {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover { background: rgba(239, 68, 68, 0.28); }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+    header {
       text-align: center;
+      margin-bottom: 24px;
     }
 
-    .stat-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--accent);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
     }
 
-    .stat-lbl {
-      font-size: 0.74rem;
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
       color: var(--muted);
-      margin-top: 2px;
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto;
     }
 
-    /* Main Layout */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 780px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    /* Featured Gemini Spotlight */
+    .spotlight {
+      background: linear-gradient(135deg, #271a4d, #161324);
+      border: 2px solid var(--accent);
       border-radius: 16px;
-      padding: 16px;
-    }
-
-    .panel h2 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
+      padding: 18px 20px;
+      margin: 22px 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.16);
     }
 
-    /* Composer */
-    .composer textarea {
-      width: 100%;
+    .spotlight-info h2 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spotlight-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
       color: var(--text);
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      resize: none;
-      height: 64px;
-      margin-bottom: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       outline: none;
     }
 
-    .composer textarea:focus { border-color: var(--accent); }
+    .search-input:focus { border-color: var(--accent); }
 
-    .post-types {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .btn {
+    .btn-secondary {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 11px;
+      padding: 10px 14px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: 0.12s;
-      text-align: left;
+      font-size: 0.9rem;
     }
 
-    .btn:hover {
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--accent);
+      color: #fff;
       border-color: var(--accent);
-      transform: translateY(-1px);
     }
 
-    .btn-viral {
-      background: linear-gradient(135deg, var(--accent), var(--pink));
-      border: none;
-      text-align: center;
-      font-size: 0.95rem;
-      width: 100%;
-      padding: 11px;
-    }
-
-    /* Scandal Event Box */
-    .event-box {
-      display: none;
-      background: #2a1222;
-      border: 1px solid var(--red);
-      border-radius: 12px;
-      padding: 12px;
+    .stats {
+      color: var(--muted);
+      font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
-    .event-box.active { display: block; }
-
-    .event-box h3 {
-      color: #fda4af;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
     }
 
-    .event-box p {
-      font-size: 0.85rem;
-      color: #fecdd3;
-      margin-bottom: 10px;
-    }
-
-    .event-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Feed */
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 500px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .post-card {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .post-meta {
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .card-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
       color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
     }
 
-    .post-body {
-      font-size: 0.94rem;
-      margin-bottom: 9px;
+    .fav-btn.pinned { color: #facc15; }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
       line-height: 1.4;
+      margin-bottom: 14px;
     }
 
-    .post-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.79rem;
-      color: #c4b5fd;
-      background: rgba(0, 0, 0, 0.22);
-      padding: 7px 10px;
-      border-radius: 8px;
-    }
-
-    .comments-section {
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .comment-row {
-      font-size: 0.8rem;
-      color: #cbd5e1;
+    .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      padding: 5px 8px;
-      border-radius: 7px;
     }
 
-    .reply-btn {
-      background: #2e2454;
-      border: none;
-      color: #fff;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+    .cat-tag {
       font-size: 0.74rem;
-      white-space: nowrap;
+      color: #c4b5fd;
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
-    .reply-btn:hover { background: var(--accent); }
-
-    /* Shop */
-    .shop-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .shop-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .shop-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
-    .shop-info p { font-size: 0.77rem; color: var(--muted); }
-
-    .buy-btn {
-      background: var(--green);
-      color: #052e16;
-      border: none;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
+    .open-link {
+      color: #fff;
+      background: #2b2347;
+      text-decoration: none;
       font-size: 0.82rem;
-      white-space: nowrap;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
     }
 
-    .buy-btn:disabled {
-      background: #334155;
-      color: #94a3b8;
-      cursor: not-allowed;
+    .open-link:hover { background: var(--accent); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="profile-card">
-      <div class="profile-top">
-        <div class="profile-left">
-          <div class="avatar-wrap">
-            <div class="avatar" id="avatarBox" onclick="triggerPfpUpload()" title="Click to upload PFP">😎</div>
-            <button type="button" class="pfp-upload-btn" onclick="triggerPfpUpload()">📸 Upload PFP</button>
-            <input type="file" id="pfpInput" accept="image/*" style="display:none;" />
-          </div>
-          <div>
-            <div class="handle-row">
-              <input type="text" id="handleInput" class="handle-input" value="@mega_clout" maxlength="20" />
-              <span class="verified" id="verifiedBadge">✔ VERIFIED</span>
-            </div>
-            <div class="rank-badge" id="rankText">Rank: 🌱 Hyper Rookie</div>
-          </div>
-        </div>
-
-        <div class="top-actions">
-          <div class="save-pill" id="savePill">💾 Saved</div>
-          <div class="speed-pill" id="speedPill">⚡ +15 followers/sec</div>
-          <button type="button" class="reset-btn" onclick="resetSave()">🔄 Reset Save</button>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-val" id="followersVal">0</div>
-          <div class="stat-lbl">👥 Followers</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="likesVal">0</div>
-          <div class="stat-lbl">❤️ Total Likes</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="dislikesVal">0</div>
-          <div class="stat-lbl">👎 Total Dislikes</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="commentsVal">0</div>
-          <div class="stat-lbl">💬 Comments</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="cashVal">$50</div>
-          <div class="stat-lbl">💵 Sponsor Cash</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="cloutVal">3x</div>
-          <div class="stat-lbl">🔥 Clout Power</div>
-        </div>
-      </div>
+  <div class="container">
+    <header>
+      <div class="badge">UNOFFICIAL FAN DIRECTORY</div>
+      <h1>Google Apps &amp; Tools Index</h1>
+      <p class="subtitle">A fast launcher for Google web apps, AI tools, workspace utilities, and creative experiments.</p>
     </header>
 
-    <div class="main-grid">
-      <!-- Left: Create Posts & Feed -->
-      <section class="panel">
-        <h2>📱 Post Anything <span style="font-size:0.78rem; color:var(--muted);" id="postCount">0 posts</span></h2>
+    <!-- Featured AI Card -->
+    <section class="spotlight">
+      <div class="spotlight-info">
+        <h2>✨ Gemini AI <span class="badge" style="margin:0;">Featured</span></h2>
+        <p>Your personal AI collaborator for coding, brainstorming, writing, and exploring ideas.</p>
+      </div>
+      <a class="btn-primary" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Launch Gemini ↗</a>
+    </section>
 
-        <div class="event-box" id="dramaBox">
-          <h3>🚨 INTERNET DRAMA ALERT!</h3>
-          <p id="dramaText">Someone exposed that your luxury jet photo was actually a cardboard cutout!</p>
-          <div class="event-actions">
-            <button class="btn" onclick="resolveDrama('apology')">😭 Fake Apology (-10% Followers, +5K Dislikes)</button>
-            <button class="btn" onclick="resolveDrama('double')">🔥 Double Down (Massive Clout or Massive Hate)</button>
-          </div>
-        </div>
-
-        <div class="composer">
-          <textarea id="captionInput" placeholder="Write a fake flex caption... or leave blank for auto-clout!"></textarea>
-          <div class="post-types">
-            <button class="btn" onclick="makePost('Flexing Fake Cash 💸')">💸 Flexing Fake Cash</button>
-            <button class="btn" onclick="makePost('3AM Challenge Video 😱')">😱 3AM Challenge</button>
-            <button class="btn" onclick="makePost('Gaming Speedrun Clip 🎮')">🎮 Gaming Speedrun</button>
-            <button class="btn" onclick="makePost('Fake Brand Sponsorship 🤝')">🤝 Fake Brand Deal</button>
-          </div>
-          <button class="btn btn-viral" onclick="makePost('MEGA VIRAL TREND 🚀')">🚀 Drop Mega Viral Post</button>
-        </div>
-
-        <h2 style="margin-top:16px;">🔥 Live Feed <span style="font-size:0.75rem; color:#86efac;">● Live comments rolling in</span></h2>
-        <div class="feed" id="feed"></div>
-      </section>
-
-      <!-- Right: Upgrades & Bot Store -->
-      <section class="panel">
-        <h2>🛒 Hyper Clout Store</h2>
-        <div class="shop-list" id="shopList"></div>
-      </section>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search apps (e.g. Docs, Earth, Music Lab, Colab)..." />
+      <button class="btn-secondary" id="randomBtn">🎲 Random App</button>
     </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="stats" id="statsBar"></div>
+    <main class="grid" id="appsGrid"></main>
+
+    <footer>
+      <strong>Disclaimer:</strong> This is an independent hobby directory and is not affiliated with, endorsed by, or sponsored by Google LLC. All product names and links belong to their respective owners.
+    </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = "influncer_save_v1";
+    const APPS = [
+      // AI & Search
+      { name: "Gemini", cat: "AI & Search", desc: "Conversational AI assistant for coding, ideas, and research.", url: "https://gemini.google.com" },
+      { name: "Google Search", cat: "AI & Search", desc: "Web search engine for pages, answers, and live info.", url: "https://www.google.com" },
+      { name: "NotebookLM", cat: "AI & Search", desc: "AI-powered notebook for organizing and studying your sources.", url: "https://notebooklm.google.com" },
+      { name: "Google AI Studio", cat: "AI & Search", desc: "Prototyping environment for testing Gemini models and prompts.", url: "https://aistudio.google.com" },
+      { name: "Google Images", cat: "AI & Search", desc: "Search and browse visual results across the web.", url: "https://images.google.com" },
+      { name: "Google Scholar", cat: "AI & Search", desc: "Search engine for academic papers, journals, and research.", url: "https://scholar.google.com" },
+      { name: "Google Trends", cat: "AI & Search", desc: "Explore real-time search popularity and trending topics.", url: "https://trends.google.com" },
+      { name: "Google Lens", cat: "AI & Search", desc: "Visual search tool for identifying objects and text in images.", url: "https://lens.google" },
+      { name: "Google Alerts", cat: "AI & Search", desc: "Get email notifications when new web results match your topics.", url: "https://www.google.com/alerts" },
 
-    const DEFAULT_SHOP = [
-      { id: "ring", name: "💡 Studio Ring Light", desc: "+5 Clout Power & +25 followers/sec", cost: 40, cloutAdd: 5, botAdd: 25, followerBoost: 0 },
-      { id: "bots1k", name: "🤖 2,500 Instant Bots", desc: "Instant +2,500 followers & +5,000 likes", cost: 75, cloutAdd: 0, botAdd: 0, followerBoost: 2500 },
-      { id: "mic", name: "🎙️ Pro Podcast Mic", desc: "+15 Clout Power & +80 followers/sec", cost: 200, cloutAdd: 15, botAdd: 80, followerBoost: 0 },
-      { id: "ragebait", name: "🤬 Ragebait Comment Bot", desc: "+300 followers/sec & 3x dislikes/comments", cost: 550, cloutAdd: 25, botAdd: 300, followerBoost: 0 },
-      { id: "botfarm", name: "🏭 Mega Server Bot Farm", desc: "+1,500 followers/sec automatically", cost: 1400, cloutAdd: 60, botAdd: 1500, followerBoost: 0 },
-      { id: "jet", name: "✈️ Fake Private Jet Studio", desc: "+250 Clout Power & +8,000 followers/sec", cost: 4000, cloutAdd: 250, botAdd: 8000, followerBoost: 0 }
+      // Workspace
+      { name: "Gmail", cat: "Workspace", desc: "Webmail service with smart filtering and search.", url: "https://mail.google.com" },
+      { name: "Google Drive", cat: "Workspace", desc: "Cloud file storage, folders, and file sharing.", url: "https://drive.google.com" },
+      { name: "Google Docs", cat: "Workspace", desc: "Online word processor for documents and notes.", url: "https://docs.google.com" },
+      { name: "Google Sheets", cat: "Workspace", desc: "Cloud spreadsheets with formulas, tables, and charts.", url: "https://sheets.google.com" },
+      { name: "Google Slides", cat: "Workspace", desc: "Presentation builder and slide deck editor.", url: "https://slides.google.com" },
+      { name: "Google Forms", cat: "Workspace", desc: "Create quizzes, polls, and feedback forms.", url: "https://forms.google.com" },
+      { name: "Google Keep", cat: "Workspace", desc: "Quick sticky notes, checklists, and reminders.", url: "https://keep.google.com" },
+      { name: "Google Calendar", cat: "Workspace", desc: "Schedules, reminders, and shared event calendars.", url: "https://calendar.google.com" },
+      { name: "Google Tasks", cat: "Workspace", desc: "Simple to-do lists synced across devices.", url: "https://tasks.google.com" },
+      { name: "Google Sites", cat: "Workspace", desc: "Drag-and-drop website and wiki builder.", url: "https://sites.google.com" },
+      { name: "Google Contacts", cat: "Workspace", desc: "Manage saved people, emails, and phone numbers.", url: "https://contacts.google.com" },
+
+      // Media & Maps
+      { name: "YouTube", cat: "Media & Maps", desc: "Watch, upload, and share videos and Shorts.", url: "https://www.youtube.com" },
+      { name: "YouTube Music", cat: "Media & Maps", desc: "Music streaming, playlists, and official tracks.", url: "https://music.youtube.com" },
+      { name: "Google Maps", cat: "Media & Maps", desc: "Navigation, street maps, places, and directions.", url: "https://maps.google.com" },
+      { name: "Google Earth", cat: "Media & Maps", desc: "3D satellite globe and virtual world exploration.", url: "https://earth.google.com" },
+      { name: "Google Photos", cat: "Media & Maps", desc: "Cloud photo library, albums, and editing tools.", url: "https://photos.google.com" },
+      { name: "Google News", cat: "Media & Maps", desc: "Top headlines and world stories organized by topic.", url: "https://news.google.com" },
+      { name: "Google Books", cat: "Media & Maps", desc: "Search full-text previews and digital book catalogs.", url: "https://books.google.com" },
+      { name: "Google Flights", cat: "Media & Maps", desc: "Compare flight routes, dates, and ticket prices.", url: "https://www.google.com/travel/flights" },
+
+      // Social & School
+      { name: "Google Chat", cat: "Social & School", desc: "Direct messages and group spaces.", url: "https://chat.google.com" },
+      { name: "Google Meet", cat: "Social & School", desc: "Browser-based video calls and screen sharing.", url: "https://meet.google.com" },
+      { name: "Google Classroom", cat: "Social & School", desc: "Class assignments, announcements, and coursework hub.", url: "https://classroom.google.com" },
+      { name: "Google Groups", cat: "Social & School", desc: "Discussion forums and email mailing lists.", url: "https://groups.google.com" },
+      { name: "Blogger", cat: "Social & School", desc: "Free blogging and post publishing platform.", url: "https://www.blogger.com" },
+
+      // Creative & Dev
+      { name: "Chrome Music Lab", cat: "Creative & Dev", desc: "Interactive browser experiments for making beats and melodies.", url: "https://musiclab.chromeexperiments.com" },
+      { name: "Google Arts & Culture", cat: "Creative & Dev", desc: "Virtual museum tours, artworks, and interactive games.", url: "https://artsandculture.google.com" },
+      { name: "Google Fonts", cat: "Creative & Dev", desc: "Free open-source fonts and icons for websites.", url: "https://fonts.google.com" },
+      { name: "Google Colab", cat: "Creative & Dev", desc: "Run Python code notebooks directly in your browser.", url: "https://colab.research.google.com" },
+      { name: "Firebase", cat: "Creative & Dev", desc: "App hosting, databases, and backend tools for developers.", url: "https://firebase.google.com" },
+      { name: "Google Play Store", cat: "Creative & Dev", desc: "Browse Android apps, games, and digital content.", url: "https://play.google.com" },
+      { name: "Chrome Web Store", cat: "Creative & Dev", desc: "Extensions and themes for Chromium browsers.", url: "https://chromewebstore.google.com" },
+
+      // Utilities
+      { name: "Google Translate", cat: "Utilities", desc: "Translate text, websites, and phrases across languages.", url: "https://translate.google.com" },
+      { name: "Google Finance", cat: "Utilities", desc: "Stock market data, currency rates, and business news.", url: "https://www.google.com/finance" },
+      { name: "Google Account", cat: "Utilities", desc: "Manage your profile, security, and privacy settings.", url: "https://myaccount.google.com" },
+      { name: "Find My Device", cat: "Utilities", desc: "Locate, ring, or secure your connected Android devices.", url: "https://www.google.com/android/find" },
+      { name: "Google Password Manager", cat: "Utilities", desc: "View and manage saved website logins.", url: "https://passwords.google.com" },
+      { name: "Google One", cat: "Utilities", desc: "Check cloud storage usage across Drive, Gmail, and Photos.", url: "https://one.google.com" }
     ];
 
-    function createInitialState() {
-      return {
-        handle: "@mega_clout",
-        pfpDataUrl: "",
-        followers: 25,
-        likes: 80,
-        dislikes: 12,
-        comments: 6,
-        cash: 50,
-        clout: 3,
-        posts: 0,
-        autoPerSec: 15,
-        shop: JSON.parse(JSON.stringify(DEFAULT_SHOP)),
-        savedPosts: []
-      };
+    const categories = ["All", "⭐ Pinned", ...new Set(APPS.map(a => a.cat))];
+    let activeCategory = "All";
+    let pinned = JSON.parse(localStorage.getItem("pinnedGoogleApps") || '["Gemini"]');
+
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("appsGrid");
+    const searchEl = document.getElementById("searchInput");
+    const statsEl = document.getElementById("statsBar");
+    const randomBtn = document.getElementById("randomBtn");
+
+    function savePinned() {
+      localStorage.setItem("pinnedGoogleApps", JSON.stringify(pinned));
     }
 
-    let state = createInitialState();
-
-    const AUTO_CAPTIONS = [
-      "Just bought a 14th mansion before breakfast 💅✨",
-      "Don't talk to me until I've hit 100M followers ☕👑",
-      "Secret collab dropping soon... they aren't ready 🔥",
-      "Woke up in a private jet (totally not my bedroom) ✈️",
-      "Rate my setup 1-10 in the comments!! 👇💯",
-      "Haters say it's fake, fans know it's pure grind 🚀"
-    ];
-
-    const FAN_COMMENTS = [
-      "@xX_Gamer99: bro this is obviously green screen 💀",
-      "@lisa.vlogs: OMG GOALS!! notice me pls!! 🥹",
-      "@hater_bot01: ratio + fake flex + disliked 👎🥀",
-      "@mega_fan22: best creator on Influncer fr 🔥🔥",
-      "@ceo_rich: DM us for a $50,000 sponsor deal 👀",
-      "@troll_king: FIRST!! Who's watching in 2026??",
-      "@drama_alert: making a video on this right now 📸",
-      "@fanclub_01: I liked AND disliked on my alt accounts 😂",
-      "@speedrun_pro: W content keep dropping bangers!!"
-    ];
-
-    const DRAMA_EVENTS = [
-      "Someone zoomed in on your sunglasses and saw your mom's kitchen!",
-      "A drama channel made a 40-minute video called 'The Downfall of You'!",
-      "Your 'limited edition' sneakers were spotted at a discount bin!"
-    ];
-
-    function formatNum(n) {
-      if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(2) + "B";
-      if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + "M";
-      if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
-      return Math.floor(n).toString();
-    }
-
-    function getRank(f) {
-      if (f >= 100_000_000) return "🌌 Universe Celebrity";
-      if (f >= 10_000_000) return "👑 Global Mega Icon";
-      if (f >= 1_000_000) return "💎 Diamond Celebrity";
-      if (f >= 100_000) return "🔥 Verified Trendsetter";
-      if (f >= 10_000) return "⚡ Rising Creator";
-      return "🌱 Hyper Rookie";
-    }
-
-    function saveGame() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        const pill = document.getElementById("savePill");
-        pill.textContent = "💾 Saved";
-      } catch (err) {
-        const pill = document.getElementById("savePill");
-        pill.textContent = "⚠️ Storage Full";
-      }
-    }
-
-    function loadGame() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return false;
-      try {
-        const parsed = JSON.parse(raw);
-        state = {
-          ...createInitialState(),
-          ...parsed,
-          shop: Array.isArray(parsed.shop) && parsed.shop.length
-            ? parsed.shop
-            : JSON.parse(JSON.stringify(DEFAULT_SHOP)),
-          savedPosts: Array.isArray(parsed.savedPosts) ? parsed.savedPosts : []
-        };
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function triggerPfpUpload() {
-      document.getElementById("pfpInput").click();
-    }
-
-    document.getElementById("pfpInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.pfpDataUrl = reader.result;
-        renderAvatar();
-        saveGame();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function renderAvatar() {
-      const box = document.getElementById("avatarBox");
-      if (state.pfpDataUrl) {
-        box.innerHTML = `<img src="${state.pfpDataUrl}" alt="Profile Picture" />`;
+    function togglePin(name) {
+      if (pinned.includes(name)) {
+        pinned = pinned.filter(item => item !== name);
       } else {
-        box.textContent = "😎";
+        pinned.push(name);
       }
+      savePinned();
+      render();
     }
 
-    const handleInputEl = document.getElementById("handleInput");
-    handleInputEl.addEventListener("input", () => {
-      state.handle = handleInputEl.value || "@mega_clout";
-      updatePostHandles();
-      saveGame();
-    });
-
-    function updatePostHandles() {
-      document.querySelectorAll(".post-handle").forEach(el => {
-        el.textContent = state.handle;
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderTabs();
+          render();
+        };
+        tabsEl.appendChild(btn);
       });
     }
 
-    function updateUI() {
-      document.getElementById("handleInput").value = state.handle;
-      renderAvatar();
-      document.getElementById("followersVal").textContent = formatNum(state.followers);
-      document.getElementById("likesVal").textContent = formatNum(state.likes);
-      document.getElementById("dislikesVal").textContent = formatNum(state.dislikes);
-      document.getElementById("commentsVal").textContent = formatNum(state.comments);
-      document.getElementById("cashVal").textContent = "$" + formatNum(state.cash);
-      document.getElementById("cloutVal").textContent = formatNum(state.clout) + "x";
-      document.getElementById("postCount").textContent = state.posts + " posts";
-      document.getElementById("rankText").textContent = "Rank: " + getRank(state.followers);
-      document.getElementById("speedPill").textContent = `⚡ +${formatNum(state.autoPerSec)} followers/sec`;
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchesCat =
+          activeCategory === "All" ||
+          (activeCategory === "⭐ Pinned" && pinned.includes(app.name)) ||
+          app.cat === activeCategory;
+        const matchesSearch =
+          app.name.toLowerCase().includes(q) ||
+          app.desc.toLowerCase().includes(q) ||
+          app.cat.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
 
-      const badge = document.getElementById("verifiedBadge");
-      if (state.followers >= 10_000) badge.classList.add("show");
-      else badge.classList.remove("show");
+      statsEl.textContent = `Showing ${filtered.length} of ${APPS.length} tools`;
+      gridEl.innerHTML = "";
 
-      renderShop();
-    }
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No matching apps found. Try another keyword!</p>`;
+        return;
+      }
 
-    function pickComments(count) {
-      const shuffled = [...FAN_COMMENTS].sort(() => 0.5 - Math.random());
-      return shuffled.slice(0, count);
-    }
-
-    function renderFeed() {
-      const feed = document.getElementById("feed");
-      feed.innerHTML = "";
-      state.savedPosts.forEach((postObj) => {
-        const card = document.createElement("div");
-        card.className = "post-card";
+      filtered.forEach(app => {
+        const isPinned = pinned.includes(app.name);
+        const card = document.createElement("article");
+        card.className = "card";
         card.innerHTML = `
-          <div class="post-meta">
-            <span><strong class="post-handle">${state.handle}</strong> • ${postObj.type}</span>
-            <span>${postObj.viral ? "🔥 ULTRA VIRAL!" : "⚡ Trending"}</span>
+          <div>
+            <div class="card-top">
+              <div class="card-title">${app.name}</div>
+              <button class="fav-btn ${isPinned ? "pinned" : ""}" title="Pin app">${isPinned ? "★" : "☆"}</button>
+            </div>
+            <p class="card-desc">${app.desc}</p>
           </div>
-          <div class="post-body">${postObj.text}</div>
-          <div class="post-metrics">
-            <span class="m-fol">👥 +${formatNum(postObj.followers)}</span>
-            <span class="m-lik">❤️ ${formatNum(postObj.likes)}</span>
-            <span class="m-dis">👎 ${formatNum(postObj.dislikes)}</span>
-            <span class="m-com">💬 ${formatNum(postObj.comments)}</span>
-            <span>💵 +$${formatNum(postObj.cashGain)}</span>
-          </div>
-          <div class="comments-section">
-            ${postObj.commentList.map(c => `
-              <div class="comment-row">
-                <span>${c}</span>
-                <button class="reply-btn" onclick="replyComment(this)">❤️ Boost (+$25)</button>
-              </div>
-            `).join("")}
+          <div class="card-footer">
+            <span class="cat-tag">${app.cat}</span>
+            <a class="open-link" href="${app.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
           </div>
         `;
-        postObj.el = card;
-        feed.appendChild(card);
+        card.querySelector(".fav-btn").onclick = () => togglePin(app.name);
+        gridEl.appendChild(card);
       });
     }
 
-    function makePost(type) {
-      const input = document.getElementById("captionInput");
-      const text = input.value.trim() || AUTO_CAPTIONS[Math.floor(Math.random() * AUTO_CAPTIONS.length)];
-      input.value = "";
+    searchEl.addEventListener("input", render);
 
-      const viralRoll = Math.random() < 0.35 ? 4 : 1.5;
-      const gainedFollowers = Math.floor((60 + Math.random() * 120) * state.clout * viralRoll);
-      const gainedLikes = Math.floor(gainedFollowers * (3.5 + Math.random() * 2));
-      const gainedDislikes = Math.floor(gainedFollowers * (0.6 + Math.random() * 1.1));
-      const gainedComments = Math.floor(8 + state.clout * 2 + Math.random() * 15);
-      const gainedCash = Math.floor(15 + gainedFollowers * 0.08);
+    randomBtn.addEventListener("click", () => {
+      const pick = APPS[Math.floor(Math.random() * APPS.length)];
+      window.open(pick.url, "_blank", "noopener,noreferrer");
+    });
 
-      state.followers += gainedFollowers;
-      state.likes += gainedLikes;
-      state.dislikes += gainedDislikes;
-      state.comments += gainedComments;
-      state.cash += gainedCash;
-      state.autoPerSec += Math.max(5, Math.floor(state.clout * 2));
-      state.posts += 1;
-
-      const postObj = {
-        type,
-        text,
-        viral: viralRoll > 2,
-        followers: gainedFollowers,
-        likes: gainedLikes,
-        dislikes: gainedDislikes,
-        comments: gainedComments,
-        cashGain: gainedCash,
-        commentList: pickComments(3),
-        el: null
-      };
-
-      state.savedPosts.unshift(postObj);
-      if (state.savedPosts.length > 8) state.saved
+    renderTabs();
+    render();
+  </script>
+</body>
+</html>
