@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unofficial Google Apps Directory</title>
+  <style>
+    :root {
+      --bg: #0c0a14;
+      --card: #161324;
+      --card-hover: #201b36;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.18);
+      --text: #f5f3ff;
+      --muted: #a19bb8;
+      --border: #2a2442;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b1433 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--accent);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Featured Gemini Spotlight */
+    .spotlight {
+      background: linear-gradient(135deg, #271a4d, #161324);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 22px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.16);
+    }
+
+    .spotlight-info h2 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spotlight-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .fav-btn.pinned { color: #facc15; }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      color: #c4b5fd;
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .open-link {
+      color: #fff;
+      background: #2b2347;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .open-link:hover { background: var(--accent); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">UNOFFICIAL FAN DIRECTORY</div>
+      <h1>Google Apps &amp; Tools Index</h1>
+      <p class="subtitle">A fast launcher for Google web apps, AI tools, workspace utilities, and creative experiments.</p>
+    </header>
+
+    <!-- Featured AI Card -->
+    <section class="spotlight">
+      <div class="spotlight-info">
+        <h2>✨ Gemini AI <span class="badge" style="margin:0;">Featured</span></h2>
+        <p>Your personal AI collaborator for coding, brainstorming, writing, and exploring ideas.</p>
+      </div>
+      <a class="btn-primary" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Launch Gemini ↗</a>
+    </section>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search apps (e.g. Docs, Earth, Music Lab, Colab)..." />
+      <button class="btn-secondary" id="randomBtn">🎲 Random App</button>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="stats" id="statsBar"></div>
+    <main class="grid" id="appsGrid"></main>
+
+    <footer>
+      <strong>Disclaimer:</strong> This is an independent hobby directory and is not affiliated with, endorsed by, or sponsored by Google LLC. All product names and links belong to their respective owners.
+    </footer>
+  </div>
+
+  <script>
+    const APPS = [
+      // AI & Search
+      { name: "Gemini", cat: "AI & Search", desc: "Conversational AI assistant for coding, ideas, and research.", url: "https://gemini.google.com" },
+      { name: "Google Search", cat: "AI & Search", desc: "Web search engine for pages, answers, and live info.", url: "https://www.google.com" },
+      { name: "NotebookLM", cat: "AI & Search", desc: "AI-powered notebook for organizing and studying your sources.", url: "https://notebooklm.google.com" },
+      { name: "Google AI Studio", cat: "AI & Search", desc: "Prototyping environment for testing Gemini models and prompts.", url: "https://aistudio.google.com" },
+      { name: "Google Images", cat: "AI & Search", desc: "Search and browse visual results across the web.", url: "https://images.google.com" },
+      { name: "Google Scholar", cat: "AI & Search", desc: "Search engine for academic papers, journals, and research.", url: "https://scholar.google.com" },
+      { name: "Google Trends", cat: "AI & Search", desc: "Explore real-time search popularity and trending topics.", url: "https://trends.google.com" },
+      { name: "Google Lens", cat: "AI & Search", desc: "Visual search tool for identifying objects and text in images.", url: "https://lens.google" },
+      { name: "Google Alerts", cat: "AI & Search", desc: "Get email notifications when new web results match your topics.", url: "https://www.google.com/alerts" },
+
+      // Workspace
+      { name: "Gmail", cat: "Workspace", desc: "Webmail service with smart filtering and search.", url: "https://mail.google.com" },
+      { name: "Google Drive", cat: "Workspace", desc: "Cloud file storage, folders, and file sharing.", url: "https://drive.google.com" },
+      { name: "Google Docs", cat: "Workspace", desc: "Online word processor for documents and notes.", url: "https://docs.google.com" },
+      { name: "Google Sheets", cat: "Workspace", desc: "Cloud spreadsheets with formulas, tables, and charts.", url: "https://sheets.google.com" },
+      { name: "Google Slides", cat: "Workspace", desc: "Presentation builder and slide deck editor.", url: "https://slides.google.com" },
+      { name: "Google Forms", cat: "Workspace", desc: "Create quizzes, polls, and feedback forms.", url: "https://forms.google.com" },
+      { name: "Google Keep", cat: "Workspace", desc: "Quick sticky notes, checklists, and reminders.", url: "https://keep.google.com" },
+      { name: "Google Calendar", cat: "Workspace", desc: "Schedules, reminders, and shared event calendars.", url: "https://calendar.google.com" },
+      { name: "Google Tasks", cat: "Workspace", desc: "Simple to-do lists synced across devices.", url: "https://tasks.google.com" },
+      { name: "Google Sites", cat: "Workspace", desc: "Drag-and-drop website and wiki builder.", url: "https://sites.google.com" },
+      { name: "Google Contacts", cat: "Workspace", desc: "Manage saved people, emails, and phone numbers.", url: "https://contacts.google.com" },
+
+      // Media & Maps
+      { name: "YouTube", cat: "Media & Maps", desc: "Watch, upload, and share videos and Shorts.", url: "https://www.youtube.com" },
+      { name: "YouTube Music", cat: "Media & Maps", desc: "Music streaming, playlists, and official tracks.", url: "https://music.youtube.com" },
+      { name: "Google Maps", cat: "Media & Maps", desc: "Navigation, street maps, places, and directions.", url: "https://maps.google.com" },
+      { name: "Google Earth", cat: "Media & Maps", desc: "3D satellite globe and virtual world exploration.", url: "https://earth.google.com" },
+      { name: "Google Photos", cat: "Media & Maps", desc: "Cloud photo library, albums, and editing tools.", url: "https://photos.google.com" },
+      { name: "Google News", cat: "Media & Maps", desc: "Top headlines and world stories organized by topic.", url: "https://news.google.com" },
+      { name: "Google Books", cat: "Media & Maps", desc: "Search full-text previews and digital book catalogs.", url: "https://books.google.com" },
+      { name: "Google Flights", cat: "Media & Maps", desc: "Compare flight routes, dates, and ticket prices.", url: "https://www.google.com/travel/flights" },
+
+      // Social & School
+      { name: "Google Chat", cat: "Social & School", desc: "Direct messages and group spaces.", url: "https://chat.google.com" },
+      { name: "Google Meet", cat: "Social & School", desc: "Browser-based video calls and screen sharing.", url: "https://meet.google.com" },
+      { name: "Google Classroom", cat: "Social & School", desc: "Class assignments, announcements, and coursework hub.", url: "https://classroom.google.com" },
+      { name: "Google Groups", cat: "Social & School", desc: "Discussion forums and email mailing lists.", url: "https://groups.google.com" },
+      { name: "Blogger", cat: "Social & School", desc: "Free blogging and post publishing platform.", url: "https://www.blogger.com" },
+
+      // Creative & Dev
+      { name: "Chrome Music Lab", cat: "Creative & Dev", desc: "Interactive browser experiments for making beats and melodies.", url: "https://musiclab.chromeexperiments.com" },
+      { name: "Google Arts & Culture", cat: "Creative & Dev", desc: "Virtual museum tours, artworks, and interactive games.", url: "https://artsandculture.google.com" },
+      { name: "Google Fonts", cat: "Creative & Dev", desc: "Free open-source fonts and icons for websites.", url: "https://fonts.google.com" },
+      { name: "Google Colab", cat: "Creative & Dev", desc: "Run Python code notebooks directly in your browser.", url: "https://colab.research.google.com" },
+      { name: "Firebase", cat: "Creative & Dev", desc: "App hosting, databases, and backend tools for developers.", url: "https://firebase.google.com" },
+      { name: "Google Play Store", cat: "Creative & Dev", desc: "Browse Android apps, games, and digital content.", url: "https://play.google.com" },
+      { name: "Chrome Web Store", cat: "Creative & Dev", desc: "Extensions and themes for Chromium browsers.", url: "https://chromewebstore.google.com" },
+
+      // Utilities
+      { name: "Google Translate", cat: "Utilities", desc: "Translate text, websites, and phrases across languages.", url: "https://translate.google.com" },
+      { name: "Google Finance", cat: "Utilities", desc: "Stock market data, currency rates, and business news.", url: "https://www.google.com/finance" },
+      { name: "Google Account", cat: "Utilities", desc: "Manage your profile, security, and privacy settings.", url: "https://myaccount.google.com" },
+      { name: "Find My Device", cat: "Utilities", desc: "Locate, ring, or secure your connected Android devices.", url: "https://www.google.com/android/find" },
+      { name: "Google Password Manager", cat: "Utilities", desc: "View and manage saved website logins.", url: "https://passwords.google.com" },
+      { name: "Google One", cat: "Utilities", desc: "Check cloud storage usage across Drive, Gmail, and Photos.", url: "https://one.google.com" }
+    ];
+
+    const categories = ["All", "⭐ Pinned", ...new Set(APPS.map(a => a.cat))];
+    let activeCategory = "All";
+    let pinned = JSON.parse(localStorage.getItem("pinnedGoogleApps") || '["Gemini"]');
+
+    const tabsEl = document.getElementById("categoryTabs");
+    const gridEl = document.getElementById("appsGrid");
+    const searchEl = document.getElementById("searchInput");
+    const statsEl = document.getElementById("statsBar");
+    const randomBtn = document.getElementById("randomBtn");
+
+    function savePinned() {
+      localStorage.setItem("pinnedGoogleApps", JSON.stringify(pinned));
+    }
+
+    function togglePin(name) {
+      if (pinned.includes(name)) {
+        pinned = pinned.filter(item => item !== name);
+      } else {
+        pinned.push(name);
+      }
+      savePinned();
+      render();
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderTabs();
+          render();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchesCat =
+          activeCategory === "All" ||
+          (activeCategory === "⭐ Pinned" && pinned.includes(app.name)) ||
+          app.cat === activeCategory;
+        const matchesSearch =
+          app.name.toLowerCase().includes(q) ||
+          app.desc.toLowerCase().includes(q) ||
+          app.cat.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      statsEl.textContent = `Showing ${filtered.length} of ${APPS.length} tools`;
+      gridEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No matching apps found. Try another keyword!</p>`;
+        return;
+      }
+
+      filtered.forEach(app => {
+        const isPinned = pinned.includes(app.name);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-title">${app.name}</div>
+              <button class="fav-btn ${isPinned ? "pinned" : ""}" title="Pin app">${isPinned ? "★" : "☆"}</button>
+            </div>
+            <p class="card-desc">${app.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="cat-tag">${app.cat}</span>
+            <a class="open-link" href="${app.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+          </div>
+        `;
+        card.querySelector(".fav-btn").onclick = () => togglePin(app.name);
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", render);
+
+    randomBtn.addEventListener("click", () => {
+      const pick = APPS[Math.floor(Math.random() * APPS.length)];
+      window.open(pick.url, "_blank", "noopener,noreferrer");
+    });
+
+    renderTabs();
+    render();
+  </script>
+</body>
+</html>
